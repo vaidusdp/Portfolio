@@ -102,6 +102,11 @@ a.contact-social {
     padding-bottom: 50px;
   }
   .contact-container {
-    width: calc(100% - 25px);
+    width: calc(100% - 32px);
+    margin: auto;
+  }
+  .contact-box a {
+    display: inline-block;
+    padding: 6px 0;
   }
 }

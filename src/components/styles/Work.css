@@ -250,7 +250,11 @@
 @media only screen and (max-width: 1024px) {
   .work-section {
     height: auto;
-    padding: 60px 0;
+    padding: 60px 16px;
+  }
+  .work-section h2 {
+    margin-top: 24px;
+    font-size: clamp(36px, 9vw, 52px);
   }
   .work-container {
     align-content: normal;
@@ -265,7 +269,20 @@
     width: 100%;
     border-right: none;
     border-bottom: 1px solid #363636;
-    padding: 32px 0;
-    gap: 24px;
+    padding: 28px 0;
+    gap: 20px;
+  }
+  .work-btn {
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+}
+@media only screen and (max-width: 480px) {
+  .work-title {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .work-title > div {
+    text-align: left;
   }
 }

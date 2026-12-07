@@ -356,7 +356,8 @@
     padding: 30px;
   }
   .what-content p {
-    font-size: 11px;
+    font-size: 13px;
+    line-height: 1.45;
   }
   .what-noTouch:hover,
   .what-content-active {
@@ -382,8 +383,16 @@
     justify-content: left;
   }
   .what-box {
-    max-width: calc(100% - 25px);
+    width: 100%;
+    max-width: 100%;
     margin: 0;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+  .what-box h2 {
+    font-size: 42px;
+    line-height: 1.05;
+    margin: 32px 0;
   }
 }
 @media only screen and (min-width: 1950px) {

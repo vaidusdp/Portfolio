@@ -175,9 +175,41 @@ const TechStack = () => {
     );
   }, []);
 
+const mobileTechStack = [
+  {
+    title: "LANGUAGES",
+    items: "JavaScript, TypeScript, Python, C++, SQL, HTML/CSS, Go",
+  },
+  {
+    title: "FRAMEWORKS & DATABASES",
+    items:
+      "React, Next.js, Node.js, Express.js, Tailwind CSS, FastAPI, PostgreSQL, MongoDB, Prisma",
+  },
+  {
+    title: "CLOUD & DEVOPS",
+    items: "Docker, Vercel, Cloudinary, AWS, Terraform, Ansible",
+  },
+  {
+    title: "CONCEPTS & SECURITY",
+    items:
+      "System Design, REST APIs, API Gateway, Reverse Proxy, Caching, JWT, Clerk, Rate Limiting",
+  },
+];
+
   return (
     <div className="techstack" ref={sectionRef} id="techstack">
       <h2>My Techstack</h2>
+
+      {!isDesktop && (
+        <div className="techstack-grid">
+          {mobileTechStack.map((group) => (
+            <div className="techstack-card" key={group.title}>
+              <h4>{group.title}</h4>
+              <p>{group.items}</p>
+            </div>
+          ))}
+        </div>
+      )}
 
       {isDesktop && (
         <Canvas

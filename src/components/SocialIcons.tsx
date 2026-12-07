@@ -82,6 +82,7 @@ const SocialIcons = () => {
             href="https://github.com/vaidusdp"
             target="_blank"
             rel="noreferrer"
+            aria-label="GitHub profile"
           >
             <FaGithub />
           </a>
@@ -91,6 +92,7 @@ const SocialIcons = () => {
             href="https://www.linkedin.com/in/vaidus-sst"
             target="_blank"
             rel="noreferrer"
+            aria-label="LinkedIn profile"
           >
             <FaLinkedinIn />
           </a>
@@ -100,6 +102,7 @@ const SocialIcons = () => {
             href="https://leetcode.com/u/vaizus"
             target="_blank"
             rel="noreferrer"
+            aria-label="LeetCode profile"
           >
             <SiLeetcode />
           </a>
@@ -110,6 +113,7 @@ const SocialIcons = () => {
         href="https://drive.google.com/file/d/1TjWjrqxzN3ExIHhF5gffkQrorW23c9Xe/view"
         target="_blank"
         rel="noreferrer"
+        aria-label="Open Resume in Google Drive"
       >
         <HoverLinks text="RESUME" />
         <span>
