@@ -1,7 +1,24 @@
+import { useState } from "react";
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
 import "./styles/Contact.css";
 
+const EMAIL = "vaidus2608m@gmail.com";
+const PHONE = "+91 7210510000";
+const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&to=${EMAIL}`;
+
 const Contact = () => {
+  const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(
+    null
+  );
+
+  const copyText = (text: string, field: "email" | "phone") => {
+    navigator.clipboard?.writeText(text).catch(() => {});
+    setCopiedField(field);
+    window.setTimeout(() => {
+      setCopiedField((prev) => (prev === field ? null : prev));
+    }, 2000);
+  };
+
   return (
     <div className="contact-section section-container" id="contact">
       <div className="contact-container">
@@ -14,15 +31,34 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href="mailto:vaidus2608m@gmail.com" data-cursor="disable">
-                vaidus2608m@gmail.com
+              <a
+                href={GMAIL_COMPOSE_URL}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="disable"
+                onClick={() => copyText(EMAIL, "email")}
+              >
+                {EMAIL}
               </a>
+              {copiedField === "email" && (
+                <span className="contact-copied">Copied!</span>
+              )}
             </p>
             <h4>Phone</h4>
             <p>
-              <a href="tel:+917210510000" data-cursor="disable">
-                +91 7210510000
+              <a
+                href={`tel:${PHONE.replace(/\s+/g, "")}`}
+                data-cursor="disable"
+                onClick={(e) => {
+                  e.preventDefault();
+                  copyText(PHONE, "phone");
+                }}
+              >
+                {PHONE}
               </a>
+              {copiedField === "phone" && (
+                <span className="contact-copied">Copied!</span>
+              )}
             </p>
             <h4>Location</h4>
             <p>Bengaluru, Karnataka, India</p>

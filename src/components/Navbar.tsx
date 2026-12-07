@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
@@ -9,6 +9,8 @@ gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 export let smoother: ScrollSmoother;
 
 const Navbar = () => {
+  const [emailCopied, setEmailCopied] = useState(false);
+
   useEffect(() => {
     smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
@@ -46,11 +48,18 @@ const Navbar = () => {
           Vaidus
         </a>
         <a
-          href="mailto:vaidus2608m@gmail.com"
+          href="https://mail.google.com/mail/?view=cm&to=vaidus2608m@gmail.com"
+          target="_blank"
+          rel="noreferrer"
           className="navbar-connect"
           data-cursor="disable"
+          onClick={() => {
+            navigator.clipboard?.writeText("vaidus2608m@gmail.com").catch(() => {});
+            setEmailCopied(true);
+            window.setTimeout(() => setEmailCopied(false), 2000);
+          }}
         >
-          vaidus2608m@gmail.com
+          {emailCopied ? "Copied! (vaidus2608m@gmail.com)" : "vaidus2608m@gmail.com"}
         </a>
         <ul>
           <li>

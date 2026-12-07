@@ -34,6 +34,13 @@
   margin-top: 10px;
   margin-bottom: 20px;
 }
+.contact-copied {
+  margin-left: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accentColor);
+  letter-spacing: 0.5px;
+}
 a.contact-social {
   font-size: 25px;
   border-bottom: 1px solid #ccc;

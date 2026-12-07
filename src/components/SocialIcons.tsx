@@ -105,7 +105,12 @@ const SocialIcons = () => {
           </a>
         </span>
       </div>
-      <a className="resume-button" href="mailto:vaidus2608m@gmail.com">
+      <a
+        className="resume-button"
+        href="https://drive.google.com/file/d/1TjWjrqxzN3ExIHhF5gffkQrorW23c9Xe/view"
+        target="_blank"
+        rel="noreferrer"
+      >
         <HoverLinks text="RESUME" />
         <span>
           <TbNotes />
